@@ -179,7 +179,7 @@ norma-agentic-ai/
 
 ## ⏭️ La siguiente versión (v2)
 
-**Fuera del MVP:** handoff a Cristian y notificaciones al equipo, integración con la API del software real, creación de pedidos en ese software y sugerencias de reposición a proveedores. Diseñamos los servicios para poder cambiar la fuente de datos sin cambiar el agente ni el frontend por completo.
+**Fuera del MVP:** integración con WhatsApp y chat web, integración con la API del software real de gestión, creación de pedidos en ese software y sugerencias de reposición a proveedores. Diseñamos los servicios para poder cambiar la fuente de datos sin cambiar el agente ni el frontend por completo.
 
 ---
 

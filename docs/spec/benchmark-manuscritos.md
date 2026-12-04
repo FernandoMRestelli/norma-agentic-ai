@@ -11,7 +11,7 @@
 | Etapa del roadmap | 03 · Pedidos multimodales |
 | Estado | Implementado (RF-126 a RF-153, RF-159 a RF-161). Desarrollo medido (2026-11-30) y reservado medido una vez (2026-12-01); falta probar el bot con fotos nuevas. Ver [§10](#10-dónde-estamos-y-próximos-pasos) |
 | Responsable | Federico Picado |
-| Requisitos relacionados | RF-101 a RF-110 y RNF-18 ([lectura de imágenes](lectura-de-imagenes.md)), D-50 (desarrollo y reservado) |
+| Requisitos relacionados | RF-05, RF-101 a RF-110 y RNF-18 (lectura de imágenes; ver [diseño del benchmark](../benchmark-pedidos-manuscritos.md)), D-50 (desarrollo y reservado) |
 | IDs que reserva | RF-126 a RF-153, RF-159 a RF-161, CA-218 a CA-256, CA-270 a CA-274 |
 
 ## 1. Objetivo

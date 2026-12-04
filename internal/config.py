@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     audio_provider: str | None = None
     audio_model: str | None = None
     audio_api_key: str | None = None
-    # Suma las marcas del catálogo al prompt de transcripción (RF-168). Solo marcas: ni productos ni precios
+    # Suma las marcas del catálogo al prompt de transcripción (RF-178). Solo marcas: ni productos ni precios
     audio_marcas: bool = True
 
     # Google Sheets / Catálogo local (docs/spec/planillas.md). Sin los ids, todo sale y va a los CSV
@@ -68,7 +68,7 @@ class Settings(BaseSettings):
     # queda descartado. El siguiente mensaje abre una conversación nueva con contexto limpio
     conversation_timeout_hours: float = 24.0
 
-    # Operador / Dashboard (autenticación de endpoints de gestión de órdenes y alertas proactivas RF-168)
+    # Operador / Dashboard (autenticación de endpoints de gestión de órdenes y alertas proactivas RF-170)
     operator_token: str | None = None
     operator_telegram_chat_id: str | None = None  # ID de usuario o grupo de Telegram para alertas; vacío = desactivado
     dashboard_public_url: str | None = None  # URL opcional del Dashboard para incluir enlace en alertas al operador

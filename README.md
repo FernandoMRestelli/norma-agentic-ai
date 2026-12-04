@@ -120,7 +120,7 @@ se sube a GitHub.
 | `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY` | El LLM del agente | `openai` (por defecto, `gpt-6-luna`), `gemini`, `groq` u `openrouter`. Los free tier pueden usar lo que se les manda: **solo datos simulados** |
 | `LLM_VISION_PROVIDER`, `LLM_VISION_MODEL`, `LLM_VISION_API_KEY` | Leer fotos de pedidos. Vacío: a una foto le pide que lo escriba | `openai` con `gpt-6.1-terra`, que ganó el [benchmark de manuscritos](docs/benchmark-manuscritos/README.md); también `openrouter`, `gemini`, o locales `huggingface` y `mlx` (sin clave, con `requirements-vision-local.txt`). Los de API necesitan `LLM_VISION_API_KEY` aunque sea la misma clave de `LLM_API_KEY` |
 | `VISION_MARCAS` | Suma las marcas del catálogo al prompt de la lectura | `true` por defecto, como en el benchmark |
-| `AUDIO_ENABLED`, `AUDIO_PROVIDER`, `AUDIO_MODEL`, `AUDIO_API_KEY` | Transcribir audios. Apagado: a un audio le pide que lo escriba | `gemini`, `groq` u `openai` (`whisper-1`). Sin `AUDIO_API_KEY` usa `LLM_API_KEY` si el proveedor es el mismo |
+| `AUDIO_ENABLED`, `AUDIO_PROVIDER`, `AUDIO_MODEL`, `AUDIO_API_KEY`, `AUDIO_MARCAS` | Transcribir audios. Apagado: a un audio le pide que lo escriba | `openai` (`gpt-4o-mini-transcribe`, validado en el [piloto de audio](docs/benchmark-audio/README.md)); también `gemini` o `groq`. `AUDIO_MARCAS=true` por defecto suma las marcas del catálogo como pista al STT. Sin `AUDIO_API_KEY` usa `LLM_API_KEY` si el proveedor es el mismo |
 
 ### Catálogo y pedidos
 
@@ -138,6 +138,7 @@ se sube a GitHub.
 | `TELEGRAM_ALLOWED_USER_IDS` | Ids que el bot atiende, separados por coma. Vacío: nadie. Con `*`, **cualquiera**: el gasto va a tu clave, el texto de los mensajes no va a MLflow y sigue el tope de 10 mensajes por minuto por cliente ([spec del canal](docs/spec/canal-telegram.md#36-bot-abierto)) |
 | `TELEGRAM_WEBHOOK_SECRET` | Solo para recibir por webhook en un servidor, en vez de polling |
 | `OPERATOR_TOKEN` | Protege `/orders/*` y `/dashboard/*`. Sin valor, quedan cerrados |
+| `OPERATOR_TELEGRAM_CHAT_ID`, `DASHBOARD_PUBLIC_URL` | Opcionales: chat/grupo de Telegram donde el bot avisa ante derivaciones o productos `a_consultar` (sin datos personales del cliente) y enlace público opcional al dashboard |
 
 Hay dos tipos de bot: uno **de desarrollo** por integrante, con su propio id en la lista, para programar sin pisar a
 los demás, y uno **beta compartido**, que corre en un solo lugar, para que los pedidos de todos caigan en la misma base
@@ -243,6 +244,9 @@ El detalle de cada pieza está en [docs/architecture.md](docs/architecture.md).
 - [Cómo trabajamos](CONTRIBUTING.md): spec primero, ramas, PR, reglas del CI, changelog, versiones, releases y producción
 - [Changelog](CHANGELOG.md): historial de cambios por versión
 - [Mejoras](MEJORAS.md): estado actual, limitaciones y próximos pasos
+- [Benchmark del agente y baselines](docs/benchmark-agente/README.md): evaluación funcional en 3 sets (con grupo reservado) y [comparación contra baselines](docs/benchmark-agente/baselines.md)
 - [Benchmark de pedidos escritos a mano](docs/benchmark-manuscritos/README.md): qué modelo lee mejor las fotos
+- [Piloto de pedidos por audio](docs/benchmark-audio/README.md): evaluación end-to-end de notas de voz (`AR01`–`AR10`)
+- [Presentación del proyecto](docs/presentacion/presentacion-opcion-3-v6.html): diapositivas de exposición final y [guion](docs/presentacion/guion-v6.md)
 - [Revisión de antecedentes](docs/antecedentes.md): soluciones de mercado y estado del arte en literatura
 - [Fuentes de datos](docs/data/fuentes.md): catálogo, pedidos privados y accesos
